@@ -15,8 +15,8 @@ const discordWebhookEnv = "WATCLOUD_DISCORD_WEBHOOK"
 
 var discordWebhook string
 
-var subscriptionCmd = &cobra.Command{
-	Use:   "subscription [job_id] [email]",
+var slurmSubscribeCmd = &cobra.Command{
+	Use:   "subscribe [job_id] [email]",
 	Short: "Get notified when a SLURM job finishes",
 	Long: "Subscribe to a specific SLURM job by its ID. When the job completes you will be " +
 		"notified by email, or on Discord with --discord. Pass --discord <webhook_url> directly, " +
@@ -35,7 +35,7 @@ var subscriptionCmd = &cobra.Command{
 				target = os.Getenv(discordWebhookEnv)
 				if target == "" {
 					fmt.Println("No Discord webhook set. Either pass it directly:")
-					fmt.Println("  watcloud subscription", jobID, "--discord <webhook_url>")
+					fmt.Println("  watcloud slurm subscribe", jobID, "--discord <webhook_url>")
 					fmt.Println("or set it once in your shell profile (e.g. ~/.bashrc):")
 					fmt.Println("  export " + discordWebhookEnv + "=<webhook_url>")
 					return
@@ -63,9 +63,9 @@ var subscriptionCmd = &cobra.Command{
 }
 
 func init() {
-	subscriptionCmd.Flags().StringVar(&discordWebhook, "discord", "",
+	slurmSubscribeCmd.Flags().StringVar(&discordWebhook, "discord", "",
 		"Notify via Discord: pass a webhook URL, or omit the value to use $"+discordWebhookEnv)
 	// Allow a bare --discord.
-	subscriptionCmd.Flags().Lookup("discord").NoOptDefVal = discordFromEnv
-	rootCmd.AddCommand(subscriptionCmd)
+	slurmSubscribeCmd.Flags().Lookup("discord").NoOptDefVal = discordFromEnv
+	slurmCmd.AddCommand(slurmSubscribeCmd)
 }
