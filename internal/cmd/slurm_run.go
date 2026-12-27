@@ -136,7 +136,7 @@ func slurmRun(cmd *cobra.Command, args []string) error {
 			fmt.Printf("Output: %s\n", out)
 		}
 	}
-	fmt.Printf("Get notified when it ends: watcloud subscription %s --discord (or <email>)\n", jobID)
+	fmt.Printf("Get notified when it ends: watcloud slurm subscribe %s --discord (or <email>)\n", jobID)
 	return nil
 }
 
