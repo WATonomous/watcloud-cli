@@ -122,7 +122,7 @@ To get a webhook URL, in your Discord channel: **Edit Channel â†’ Integrations â
 
 ## Usage metrics
 
-Each run logs the command's name, such as `slurm run`, to the node's system log, which also records who ran it and when. Arguments, flags, paths, email addresses and webhook URLs are never logged. Help and commands rejected for bad arguments are not counted.
+Each run logs the command's name, such as `slurm run`, to the node's system log, which also records who ran it and when. Arguments, flags, paths, email addresses and webhook URLs are never logged. Help is not logged, nor is a command rejected for an unknown flag or the wrong number of arguments. Other failed runs are logged.
 
 To see your own entries:
 

@@ -2,13 +2,15 @@
 
 package usage
 
-import "log/syslog"
+import (
+	"context"
+	"os/exec"
+)
 
+// journald stores the sender's command line, so logger sends the message to
+// keep our arguments out of the journal.
 func send(msg string) error {
-	w, err := syslog.New(syslog.LOG_INFO|syslog.LOG_USER, Tag)
-	if err != nil {
-		return err
-	}
-	defer w.Close()
-	return w.Info(msg)
+	ctx, cancel := context.WithTimeout(context.Background(), timeout)
+	defer cancel()
+	return exec.CommandContext(ctx, "/usr/bin/logger", "-t", Tag, "-p", "user.info", "--", msg).Run()
 }
